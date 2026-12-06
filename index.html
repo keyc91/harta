@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tábor Harta 2027 – Gymnázium Špitálská</title>
+<meta name="description" content="Týdenní stanový tábor u přehrady Slezská Harta pro studenty Gymnázia Špitálská a jejich sourozence. 10.–17. 7. 2027.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;
+  --ink:#1c2a22;
+  --soft:#566259;
+  --line:#d7e2da;
+  --green:#2f5d46;
+  --green-dark:#1f3f2f;
+  --green-deep:#16301f;
+  --green-soft:#e6efe8;
+  --sand:#f7f1e6;
+  --sunrise:#f4b4a6;
+  --sunrise-ink:#8a3b2c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.7 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400}
+img{max-width:100%;display:block}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(1.55rem,2.8vw,2rem);font-weight:700;margin-bottom:.45em}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0 0 1em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.narrow{max-width:620px}
+.lede{font-size:1.04rem;color:var(--soft)}
+section{padding:128px 0}
+.bg-white{background:var(--white)}
+.bg-sand{background:var(--sand)}
+.bg-mint{background:#e8f0ea}
+.bg-lake{background:#e3edef}
+.bg-dark{background:var(--green-dark);color:#dfe9e2}
+.bg-dark h2,.bg-dark h3{color:#fff}
+.bg-dark .lede,.bg-dark p{color:#c6d6cb}
+.bg-dark a:not(.btn){color:var(--sunrise)}
+.bg-dark .btn{background:var(--sunrise);color:var(--sunrise-ink)}
+.bg-dark .btn:hover{background:#f8cbbf}
+
+/* Přechody mezi sekcemi: tmavá sekce vyrůstá jako hřeben kopců, světlá jako hladina */
+:root{
+}
+.edge{position:relative}
+.edge::before,.edge::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+#misto{position:relative}
+/* Kdo jsme: perforace filmového pásu */
+.film::before{top:18px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10'%3E%3Crect x='7' width='14' height='10' rx='3' fill='%23ffffff' fill-opacity='.2'/%3E%3C/svg%3E") repeat-x 0 0/28px 10px}
+/* Cena: odtržený okraj vstupenky (jako lístek v úvodu) */
+.stub::before{top:-9px;height:10px;background:var(--sand);-webkit-mask:radial-gradient(circle at 12px 0,transparent 9px,#000 9.5px) 0 0/24px 10px repeat-x;mask:radial-gradient(circle at 12px 0,transparent 9px,#000 9.5px) 0 0/24px 10px repeat-x}
+/* Co s sebou: list papíru se zaoblenými rohy přes tmavou sekci */
+.sheet{position:relative;margin-top:-40px;border-radius:40px 40px 0 0}
+
+/* Vrstevnice v sekci Kde budeme */
+.contours{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--green);stroke-width:1.2;stroke-opacity:.26;-webkit-mask:linear-gradient(90deg,#000 0%,rgba(0,0,0,.35) 45%,#000 100%);mask:linear-gradient(90deg,#000 0%,rgba(0,0,0,.35) 45%,#000 100%)}
+.bg-lake .wrap{position:relative}
+
+/* Závěr: večer u ohně */
+.ending{background:linear-gradient(180deg,var(--green-dark) 0%,rgba(31,63,47,.55) 20%,rgba(22,48,31,.5) 55%,var(--green-deep) 100%),url(img/stany-duha.jpg) center 35%/cover;padding:150px 0 130px}
+.ending .lede{color:#dfe9e2}
+
+/* Hero motion: slow zoom + ticket drop-in */
+.ticket{animation:drop .9s .35s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes drop{from{opacity:0;transform:translateY(-28px) rotate(-4deg)}to{opacity:1;transform:rotate(1.2deg)}}
+@media (prefers-reduced-motion:reduce){
+  .ticket{animation:none}
+}
+
+/* Buttons */
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;border:0;font:600 .98rem Lexend,sans-serif;cursor:pointer}
+.btn:hover{background:var(--green-dark)}
+.btn.light{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+.btn.light:hover{background:rgba(255,255,255,.12)}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.05rem}
+.brand img{width:40px;height:40px}
+.top nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem}
+.top nav a:hover{color:var(--green)}
+.top nav .btn{color:#fff;padding:9px 16px;font-size:.9rem}
+
+/* Hero */
+.hero{position:relative;color:#fff;background:var(--green-deep)}
+.hero-img{position:absolute;inset:0;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 64%}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,28,20,.78) 0%,rgba(14,28,20,.4) 55%,rgba(14,28,20,.12) 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;min-height:min(84vh,700px);padding-top:96px;padding-bottom:64px}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:700;line-height:1.02;margin-bottom:20px;max-width:12ch}
+.hero .intro{font-size:1.05rem;max-width:36ch;margin-bottom:28px;color:#eef3ef}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Ticket */
+.ticket{background:var(--white);color:var(--ink);border-radius:16px;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);transform:rotate(1.2deg)}
+.ticket-head{background:var(--sunrise);color:var(--sunrise-ink);border-radius:16px 16px 0 0;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.ticket-head small{font-weight:500;font-size:.85rem}
+.legs{display:grid;grid-template-columns:1fr 1fr;padding:18px 22px 16px;gap:18px}
+.legs div+div{border-left:1px solid var(--line);padding-left:18px}
+.legs small{display:block;color:var(--soft);font-size:.8rem;margin-bottom:2px}
+.legs b{display:block;font-weight:700;font-size:1.05rem;line-height:1.3}
+.legs span{display:block;font-size:.88rem;color:var(--soft);line-height:1.4;margin-top:2px}
+.perf{position:relative;border-top:2px dashed var(--line);margin:0 16px}
+.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#2a2d1f}
+.perf::before{left:-29px}.perf::after{right:-29px}
+.ticket dl{margin:0;padding:14px 22px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:.93rem}
+.ticket dt{color:var(--soft)}
+.ticket dd{margin:0;font-weight:600}
+
+/* How it works */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;margin-top:44px}
+.how div{max-width:32ch}
+.how svg{width:30px;height:30px;stroke:var(--green);margin-bottom:10px}
+.how h3{margin-bottom:6px}
+.how p{color:var(--soft);margin:0;font-size:.96rem}
+.how strong{color:var(--ink);font-weight:600}
+
+/* About */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about{grid-template-columns:1fr 1.1fr}
+.about img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* Place */
+.place{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:center}
+.place img{border-radius:20px;width:100%;aspect-ratio:16/10;object-fit:cover}
+.address b{display:block;font-size:1.2rem;font-weight:600;line-height:1.35;margin-bottom:6px}
+.address p{color:var(--soft)}
+.address .gps{font-size:.92rem}
+
+/* Gallery – horizontal scroll */
+.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.gallery-nav{display:flex;gap:8px}
+.gallery-nav button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:1.2rem;cursor:pointer}
+.gallery-nav button:hover{background:rgba(255,255,255,.12)}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px max(24px,calc((100vw - 1080px)/2 + 24px)) 8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+.gallery img{flex:none;height:340px;width:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;scroll-snap-align:center}
+.gallery img.tall{aspect-ratio:3/4}
+
+/* Packing list */
+.packgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start;margin-top:28px}
+.packcard{background:var(--white);border-radius:18px;padding:24px 28px;box-shadow:0 1px 2px rgba(31,63,47,.06),0 12px 32px -18px rgba(31,63,47,.35)}
+.progress{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--soft);padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.bar{flex:1;max-width:200px;height:8px;border-radius:99px;background:var(--green-soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+.reset{margin-left:auto;background:none;border:0;color:var(--soft);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer;padding:2px}
+.groups{columns:2 220px;column-gap:36px}
+.group{break-inside:avoid;margin-bottom:18px}
+.group h3{font-size:.92rem;color:var(--green);margin-bottom:4px}
+.group ul{list-style:none;margin:0;padding:0}
+.group label{display:flex;gap:10px;align-items:center;padding:3px 0;cursor:pointer;font-size:.9rem;line-height:1.45}
+.group input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:0;border:2px solid var(--green);border-radius:5px;display:grid;place-items:center;cursor:pointer;background:#fff}
+.group input::after{content:"";width:4px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+.group input:checked{background:var(--green)}
+.group input:checked::after{opacity:1}
+.group input:checked + span{color:var(--soft);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.35)}
+.group small{color:var(--soft)}
+.notes{position:sticky;top:88px}
+.notes h3{margin-bottom:10px}
+.notes ul{list-style:none;margin:0;padding:0}
+.notes li{padding:10px 0 10px 14px;border-left:3px solid #a9c6b2;margin-bottom:10px;font-size:.92rem;color:var(--soft);line-height:1.55}
+.notes li b{color:var(--ink);font-weight:600;display:block}
+.btn.pdf{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.btn.pdf svg{width:18px;height:18px}
+.pdf-note{font-size:.82rem;color:var(--soft);margin:8px 0 0}
+
+/* Price & payment */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.box{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:28px 30px}
+.box .label{color:var(--soft);margin-bottom:4px;font-size:.95rem}
+.big{font-size:2.1rem;font-weight:700;color:var(--green-dark);line-height:1.1;margin-bottom:20px}
+.checks{list-style:none;padding:0;margin:10px 0 0}
+.checks li{position:relative;padding-left:32px;margin-bottom:8px}
+.checks li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f5d46' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.paybox{display:flex;flex-direction:column}
+.paybox table{border-collapse:collapse;width:100%;margin-top:8px}
+.paybox td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.paybox td:first-child{color:var(--soft);width:40%}
+.paybox td:last-child{font-weight:600}
+.qrrow{display:flex;gap:18px;align-items:center;margin-top:20px}
+.qrrow p{color:var(--soft);font-size:.92rem;margin:0}
+#qr{flex:none;width:132px;height:132px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px}
+#qr img,#qr canvas{width:118px!important;height:118px!important}
+
+/* Steps */
+.steps{list-style:none;margin:36px 0 0;padding:0;counter-reset:s;max-width:760px}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:18px;padding:26px 0;border-top:1px solid rgba(255,255,255,.14)}
+.steps>li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sunrise);color:var(--sunrise-ink);font-weight:700;font-size:1.1rem}
+.steps h3{margin:8px 0 6px}
+.steps p{margin-bottom:12px}
+.docs{list-style:none;padding:0;margin:4px 0 0}
+.docs li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);flex-wrap:wrap}
+.docs .soon{color:#9fb5a7;font-size:.88rem}
+.who{margin-top:28px;max-width:760px;background:rgba(255,255,255,.07);border-radius:12px;padding:16px 20px}
+.who b{color:#fff}
+
+/* Ending */
+.ending{text-align:center}
+.ending h2{font-size:clamp(1.8rem,3.6vw,2.4rem)}
+.ending .lede{margin:0 auto 32px;max-width:40ch}
+.phones{display:flex;justify-content:center;gap:16px 48px;flex-wrap:wrap}
+.phones a{color:#fff;text-decoration:none;font-weight:600;font-size:1.1rem}
+.phones a:hover{text-decoration:underline}
+.phones p{margin:0;text-align:center}
+.phones span{display:block;font-weight:600;color:#fff;font-size:1.05rem}
+.phones a{color:#c6d6cb;font-weight:400;font-size:1rem}
+
+/* Footer */
+footer{background:var(--green-deep);color:#a9c1b1;font-size:.9rem;padding:44px 0 28px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.foot h4{color:#fff;font-size:.95rem;font-weight:600;margin:0 0 10px}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{margin-bottom:6px}
+.foot a{color:#d4e2d8;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .who-we{display:flex;gap:12px;align-items:flex-start}
+.foot .who-we img{width:42px;filter:invert(1);opacity:.85}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:32px;padding-top:18px;font-size:.82rem}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero .wrap,.about,.place,.price,.packgrid{grid-template-columns:1fr;gap:32px}
+  .notes{position:static}
+  .ticket{transform:none;max-width:460px;animation-name:dropflat}
+  @keyframes dropflat{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+  .top nav a:not(.btn){display:none}
+  .how{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+  section{padding:88px 0}
+  .gallery img{height:260px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .how{grid-template-columns:1fr;gap:28px}
+  .steps>li{grid-template-columns:1fr;gap:4px}
+  .route b{font-size:1.1rem}
+  .brand span{display:none}
+  .box{padding:22px}
+  .qrrow{flex-direction:column;align-items:flex-start}
+  .foot{grid-template-columns:1fr}
+  .gallery-nav{display:none}
+  .gallery img{height:220px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.png" alt="Logo Gymnázia Špitálská"><span>Tábor Harta 2027</span></a>
+    <nav>
+      <a href="#tabor">O táboře</a>
+      <a href="#misto">Kde budeme</a>
+      <a href="#cena">Cena</a>
+      <a href="#co-s-sebou">Co s sebou</a>
+      <a class="btn" href="#prihlaska">Přihláška</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-img"><img src="img/tabor-zapad.jpg" alt="Stany a stožár na břehu Slezské Harty při západu slunce"></div>
+  <div class="wrap">
+    <div>
+      <h1>Týden pod stanem u Slezské Harty</h1>
+      <p class="intro">Letní tábor pro studenty Gymnázia Špitálská a jejich sourozence. Letos už po 23.</p>
+      <div class="actions">
+        <a class="btn" href="#prihlaska">Přihlásit dítě</a>
+        <a class="btn light" href="#co-s-sebou">Co s sebou</a>
+      </div>
+    </div>
+
+    <div class="ticket" aria-label="Základní údaje o táboře">
+      <div class="ticket-head">Tábor Harta 2027 <small>23. ročník</small></div>
+      <div class="legs">
+        <div><small>Odjezd</small><b>so 10. 7. dopoledne</b><span>Praha hlavní nádraží</span></div>
+        <div><small>Návrat</small><b>so 17. 7. odpoledne</b><span>Praha hl. n. / Praha-Libeň</span></div>
+      </div>
+      <div class="perf"></div>
+      <dl>
+        <dt>Kde</dt><dd>Slezská Harta, Roudno u Bruntálu</dd>
+        <dt>Cena</dt><dd>5 200 Kč</dd>
+        <dt>Pro koho</dt><dd>studenti Špitálské a jejich sourozenci (10–16 let)</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<!-- O TÁBOŘE -->
+<section id="tabor" class="bg-white">
+  <div class="wrap">
+    <div class="narrow">
+      <h2>Ze spolužáků kamarádi</h2>
+      <p class="lede">Na Špitálské se spousta dětí potkává jen na chodbě. Na táboře je hrami a společnými výzvami spojíme do jedné party, napříč třídami i ročníky.</p>
+    </div>
+    <div class="how">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 12 4l9 16z"/><path d="M12 20v-6"/></svg>
+        <h3>Spaní</h3><p>Ve dvoulůžkových podsadových stanech, pár kroků od vody.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 0 0 3 3v7M7 3v6M10 3v8a3 3 0 0 1-3 3"/><path d="M17 21V3c-2 1-3 4-3 7s1 4 3 4"/></svg>
+        <h3>Jídlo</h3><p>Pětkrát denně. Na diety a alergie se připravíme, jen je <strong>uveďte v přihlášce</strong>.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+        <h3>Program</h3><p>Celotáborová hra, kanoe a kajaky, táboráky, noční hra a jeden celodenní výlet.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        <h3>Telefony</h3><p>Děti je mít můžou a signál tu je. Venku je ale tolik zábavy, že je skoro nepotřebují. Nabíjet jde jen v nouzi, proto <strong>přibalte powerbanku</strong>.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/></svg>
+        <h3>Bezpečí</h3><p>Na táboře je celou dobu zdravotník. Na vodu se chodí jen s vestou a s vedoucím.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O NÁS -->
+<section id="o-nas" class="bg-dark edge film">
+  <div class="wrap about">
+    <img src="img/tym-vedouci.jpg" alt="Vedoucí tábora ve stejných mikinách na břehu přehrady" loading="lazy">
+    <div class="narrow">
+      <h2>Kdo jsme</h2>
+      <p class="lede">Jsme parta absolventů Gymnázia Špitálská. Kdysi jsme na Hartu jezdili sami jako táborníci, dnes ji připravujeme pro další generaci.</p>
+      <p>Tábor vedeme ve volném čase a baví nás to. Víme, jak důležitá je dobrá parta, a chceme, aby si ji z Harty odvezl každý.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KDE BUDEME -->
+<section id="misto" class="bg-lake">
+  <svg class="contours" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M548 0 547 5 547 13 547 20 548 28 549 35 550 43 552 49 552 53 554 59 556 67 558 72 559 76 561 83 563 91 564 97 564 100 566 107 566 115 566 122 565 130 564 133 562 139 558 144 556 148 552 152 548 156 544 160 540 163 535 167 533 169 529 175 526 178 524 185 523 193 523 200 523 208 523 215 524 223 523 230 522 238 522 241 520 247 517 253 514 256 510 260 505 264 502 265 494 267 487 267 479 266 474 264 470 262 463 259 461 257 455 253 452 250 448 246 444 242 440 238 437 235 433 230 430 227 426 222 422 218 419 216 414 211 412 208 407 204 403 201 399 198 394 194 390 192 385 188 381 186 376 183 371 180 367 178 360 175 357 173 350 170 346 168 341 166 334 163 330 162 325 160 318 157 314 156 308 154 301 151 296 150 292 148 284 146 278 144 275 143 268 141 260 139 256 138 251 137 244 135 236 133 232 132 227 131 220 129 212 128 205 126 203 126 196 125 188 123 181 122 173 122 166 121 158 121 151 121 143 122 136 122 128 124 121 125 116 126 112 127 104 128 97 130 89 131 82 131 74 132 67 132 59 132 52 132 44 131 37 131 29 130 22 129 14 129 7 128 0 128 0 128 M1200 555 1195 557 1193 559 1186 562 1183 565 1177 569 1175 571 1170 575 1166 578 1162 582 1157 585 1152 588 1148 590 1141 593 1138 594 1132 596 1124 597 1117 598 1109 599 1102 599 1094 598 1087 598 1079 597 1072 596 1065 594 1062 594 1055 592 1048 591 1040 589 1036 588 1031 587 1024 585 1017 583 1014 582 1007 580 1000 577 996 576 991 574 983 572 978 570 974 569 967 566 961 564 958 563 950 560 944 558 941 557 934 555 928 552 924 551 917 549 911 547 907 545 901 544 893 541 889 540 884 539 877 537 870 535 865 534 860 533 853 532 845 530 838 529 830 528 827 528 821 527 814 526 806 526 799 525 791 524 784 523 780 522 775 521 767 520 760 518 752 517 749 516 743 515 736 513 728 511 724 510 719 509 712 506 705 505 702 504 695 501 688 499 684 498 679 496 671 494 666 492 662 491 655 488 648 486 645 485 638 484 631 482 623 481 616 481 609 484 606 487 604 493 602 500 603 508 603 515 605 523 606 528 607 532 609 539 611 547 612 552 613 556 615 563 616 571 617 578 617 586 615 593 614 600 614 600"/>
+<path d="M686 0 685 5 684 9 683 14 681 22 680 29 678 35 677 38 675 46 672 53 672 55 669 62 667 70 666 74 665 79 664 86 663 94 663 101 663 109 664 116 665 124 666 129 667 133 668 140 670 148 672 155 672 157 674 164 676 172 677 179 678 183 679 188 680 196 682 203 683 211 684 216 685 220 686 227 687 235 689 242 690 246 692 251 694 258 696 263 699 268 702 273 705 277 708 282 712 286 714 289 719 294 722 297 726 300 731 305 733 307 738 312 742 316 744 318 749 324 752 327 756 331 759 335 762 340 765 344 768 348 771 353 774 358 777 362 780 366 783 371 786 376 789 380 792 384 797 389 799 391 804 396 808 400 811 402 816 406 820 409 825 413 828 415 834 418 838 421 844 424 848 426 853 429 859 432 862 433 869 437 873 438 878 441 884 443 888 445 895 448 900 450 904 452 911 455 915 456 920 458 928 461 931 462 937 464 944 467 948 468 953 470 961 472 966 474 970 475 977 477 985 479 990 480 994 481 1001 482 1009 483 1016 484 1024 485 1031 485 1039 485 1046 485 1054 485 1061 484 1069 483 1076 483 1084 482 1091 482 1099 481 1106 480 1112 480 1116 480 1123 479 1130 479 1138 478 1145 478 1153 477 1160 476 1168 475 1175 474 1178 474 1184 473 1192 471 1199 469 1200 469 M468 600 468 597 468 593 468 586 468 579 468 576 469 569 469 562 470 554 472 547 472 539 473 532 473 524 473 517 472 509 471 502 469 494 468 489 467 485 465 478 463 471 461 468 459 461 457 454 456 451 454 445 451 438 450 433 448 428 446 421 444 415 443 412 441 404 438 398 437 395 434 388 432 383 430 378 427 372 425 369 421 364 418 360 414 356 411 352 407 349 403 345 399 342 395 338 391 335 386 331 383 328 378 324 374 321 370 318 365 315 361 311 357 308 354 305 348 300 346 298 342 294 337 290 334 287 330 283 326 279 322 276 318 272 314 269 310 265 306 262 300 258 297 257 291 253 288 251 281 248 276 246 272 245 265 242 258 240 255 240 248 238 241 236 233 235 227 234 223 234 217 233 209 232 202 231 194 231 187 230 179 229 172 228 168 228 163 227 155 227 148 226 140 225 133 225 125 224 118 223 110 223 104 222 101 222 94 221 86 221 79 221 71 221 64 221 56 222 53 222 47 223 40 224 32 226 25 228 23 228 16 231 10 233 6 235 0 238 0 238"/>
+<path d="M751 0 750 3 749 7 748 14 747 22 746 29 745 37 744 44 744 48 743 53 742 61 741 68 740 76 739 83 738 88 737 92 736 100 734 107 733 115 733 122 733 130 733 137 733 145 734 152 736 160 737 167 738 171 739 176 742 184 744 190 745 193 747 200 749 206 751 210 754 217 756 222 758 226 761 233 763 235 766 242 769 245 773 251 775 254 779 259 781 263 785 268 788 271 792 276 796 280 798 282 803 288 806 291 810 295 813 299 816 303 820 307 823 311 827 316 830 319 834 324 837 328 840 332 843 336 847 341 850 345 853 348 858 353 860 356 864 360 869 364 872 367 877 370 881 373 887 376 891 378 896 381 901 384 906 385 913 388 918 390 922 391 929 393 937 395 942 396 946 397 953 398 961 399 968 400 976 401 983 402 988 402 992 402 1000 403 1007 403 1015 404 1022 404 1030 405 1037 405 1045 406 1052 406 1060 407 1067 408 1074 408 1077 408 1084 409 1091 409 1099 409 1106 409 1114 410 1121 409 1129 409 1136 408 1140 408 1145 407 1153 406 1160 404 1166 402 1170 401 1177 398 1182 396 1186 394 1193 391 1195 389 1200 386 1200 386 M401 600 401 595 400 587 399 580 398 572 397 565 396 559 395 556 394 548 393 541 392 533 391 526 390 520 390 516 389 509 388 502 387 494 386 487 385 480 384 475 383 470 381 463 379 455 378 450 377 446 374 439 372 433 371 430 368 422 366 419 363 413 360 408 357 404 354 400 351 396 347 392 343 388 339 384 335 381 331 378 326 374 323 372 317 368 313 366 308 363 303 360 299 358 293 355 290 353 283 349 280 348 274 344 270 342 265 339 260 336 256 334 250 331 246 328 240 324 238 323 231 319 228 317 222 313 218 311 212 308 209 306 203 303 197 301 194 299 187 296 181 294 178 293 170 291 163 289 160 288 154 286 146 285 139 284 131 283 126 282 122 282 115 281 107 281 100 281 92 282 90 282 83 283 76 284 68 285 61 287 57 288 52 290 44 292 39 294 35 296 28 298 24 300 19 302 12 306 9 307 2 310 0 311"/>
+<path d="M807 0 805 5 804 9 802 14 800 22 798 29 798 32 797 38 796 46 796 53 795 61 795 68 795 76 795 83 795 91 795 98 795 106 795 113 795 121 795 128 795 136 795 143 796 151 796 158 797 166 798 169 799 175 801 182 803 189 804 192 807 199 810 204 812 208 815 215 817 217 820 223 823 227 827 233 829 235 833 241 836 244 840 248 844 252 847 256 851 260 855 264 859 267 863 271 867 275 870 278 875 282 878 285 882 288 887 293 889 295 894 300 898 303 901 306 906 310 910 313 914 317 918 319 924 323 927 325 933 329 936 331 943 334 948 336 952 337 959 340 966 342 968 343 976 344 983 346 991 347 995 348 1000 349 1007 350 1015 351 1022 351 1030 352 1037 353 1045 353 1052 353 1060 354 1067 354 1075 354 1082 354 1090 353 1097 353 1105 352 1112 351 1120 350 1127 348 1129 348 1136 346 1144 344 1148 342 1153 340 1160 337 1164 336 1169 333 1174 330 1178 328 1184 325 1188 322 1193 318 1196 316 1200 314 M342 600 343 595 343 587 343 580 343 572 342 565 342 562 341 556 339 548 337 541 336 536 335 532 333 524 331 517 330 514 328 508 325 500 324 497 322 491 319 484 318 480 315 475 313 468 311 465 308 458 306 455 303 449 300 444 297 440 294 436 290 432 287 428 283 424 280 420 276 417 272 413 267 410 264 407 258 403 254 401 248 397 246 396 239 392 235 390 230 387 224 384 221 383 214 379 211 377 205 375 200 372 196 370 189 367 186 365 179 362 174 360 170 358 163 355 160 354 154 351 146 349 144 348 137 346 130 344 122 343 119 342 113 341 106 341 98 341 91 341 84 342 81 342 74 343 67 345 60 347 56 348 50 350 43 353 40 354 34 357 29 360 24 362 18 365 15 367 8 371 6 372 0 376 0 376"/>
+<path d="M868 0 865 5 863 7 859 14 858 17 855 23 852 29 851 32 849 40 847 47 846 52 845 56 845 64 844 71 845 79 845 86 846 92 846 96 847 103 849 110 850 118 851 125 852 128 854 134 855 142 857 149 858 152 860 158 862 166 864 170 866 175 869 182 871 185 874 191 876 195 879 200 882 204 886 209 889 212 893 217 896 221 900 224 904 228 908 231 912 235 917 239 919 241 925 245 929 248 934 251 937 254 943 257 946 260 952 263 955 265 961 269 965 271 971 275 974 276 980 280 984 282 989 284 996 288 999 289 1006 292 1012 294 1015 295 1022 297 1030 299 1033 300 1039 301 1046 302 1054 304 1061 304 1069 305 1076 305 1084 305 1091 304 1099 303 1106 302 1114 301 1117 300 1123 298 1130 296 1135 294 1140 292 1146 289 1150 287 1156 284 1160 282 1165 279 1169 276 1174 272 1177 270 1182 266 1186 263 1190 259 1194 255 1198 252 1200 249 1200 249 M278 600 280 595 282 588 283 586 284 578 285 571 285 563 285 556 284 548 283 541 282 536 281 532 278 524 276 519 275 515 272 508 270 504 267 499 264 493 262 490 259 484 256 480 252 475 250 472 246 467 242 463 239 460 235 455 231 452 228 449 222 445 219 442 214 439 210 436 204 433 201 431 194 427 191 426 185 423 179 421 175 419 169 417 162 415 158 414 152 412 145 411 137 410 130 409 122 408 115 408 107 408 100 409 92 410 85 412 79 414 76 415 68 418 63 420 59 422 53 425 49 427 43 430 39 432 34 435 29 438 25 441 20 444 16 446 11 450 7 453 2 456 0 457 0 457"/>
+<path d="M939 0 936 3 934 7 930 12 928 16 924 21 922 25 918 30 916 34 912 40 911 43 908 50 906 54 904 59 902 67 901 74 900 80 900 84 900 89 900 92 901 100 903 107 905 115 906 120 908 124 911 131 912 135 915 140 918 145 920 150 924 156 926 158 929 164 932 168 936 172 939 176 943 180 947 184 950 187 955 191 958 194 963 198 967 201 971 204 976 207 980 210 985 213 990 216 994 218 1000 222 1003 223 1010 226 1014 228 1019 231 1026 233 1029 235 1036 237 1043 239 1047 240 1052 241 1060 243 1067 244 1075 244 1082 244 1090 244 1097 242 1104 241 1108 240 1114 237 1120 234 1123 233 1129 229 1133 227 1138 223 1141 220 1146 216 1150 212 1152 209 1157 204 1160 201 1163 197 1167 192 1170 188 1173 184 1176 180 1181 175 1183 172 1187 167 1190 164 1194 159 1197 155 1200 150 1200 150 M1171 0 1175 5 1177 8 1180 13 1183 17 1187 23 1188 26 1192 32 1194 36 1197 41 1200 48 1200 48 1200 48 M206 600 206 595 207 587 208 580 208 572 209 565 209 557 209 550 208 542 206 535 205 528 203 525 200 518 198 515 194 510 191 506 187 502 184 498 179 495 175 492 170 489 164 486 161 485 154 483 146 481 139 480 131 480 124 481 116 482 109 484 102 485 99 487 92 489 85 492 83 493 76 496 71 498 66 500 60 503 56 505 50 508 47 510 42 513 37 516 32 520 30 522 25 528 22 530 19 536 16 540 14 547 12 552 12 556 11 563 11 571 12 578 12 582 13 587 15 595 16 600 16 600"/>
+  </svg>
+    <div class="wrap">
+    <h2>Kde budeme</h2>
+    <div class="place">
+      <img src="img/harta-dron.jpg" alt="Přehrada Slezská Harta z výšky, obklopená lesy" loading="lazy">
+      <div class="address">
+        <b>Tábořiště RSK Svinov na břehu přehrady Slezská Harta</b>
+        <p>Roudno, okres Bruntál<br>Moravskoslezský kraj<br><span class="gps">GPS 49.9091 N, 17.5072 E</span></p>
+        <a class="btn" href="https://maps.app.goo.gl/EBh7jAAWpXdfQuQv6" target="_blank" rel="noopener">Otevřít v Google Mapách</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOTKY -->
+<section id="fotky" class="bg-dark" style="padding-bottom:96px">
+  <div class="wrap gallery-head">
+    <h2>Jak to u nás vypadá</h2>
+    <div class="gallery-nav">
+      <button type="button" data-dir="-1" aria-label="Předchozí fotky">‹</button>
+      <button type="button" data-dir="1" aria-label="Další fotky">›</button>
+    </div>
+  </div>
+  <!-- Fotky: stačí přidat další <img> do tohoto bloku. Na výšku použijte class="tall". -->
+  <div class="gallery" id="gallery" tabindex="0" aria-label="Fotogalerie, posouvejte do strany">
+    <img src="img/taborak.jpg" alt="Večerní táborák u přehrady při západu slunce" loading="lazy">
+    <img src="img/voda.jpeg" alt="Kamenitý břeh a hladina Slezské Harty" loading="lazy">
+    <img src="img/tym-tabor.jpg" alt="Táborníci a vedoucí na louce u přehrady" loading="lazy">
+    <img src="img/nastup.jpg" alt="VSečerní nástup u stožáru" loading="lazy">
+    <img src="img/kajaky-rano.jpg" class="tall" alt="Kajaky na břehu přehrady pod růžovou oblohou" loading="lazy">
+    <img src="img/celodenni-vylet.jpg" alt="Společná fotka z celodenního výletu u vodního mlýna" loading="lazy">
+    <img src="img/taboriste-den.jpeg" alt="Tábořiště s ohništěm a stany u vody" loading="lazy">
+    <img src="img/tym-vecer.jpg" alt="Vedoucí ve stejných tričkách" loading="lazy">
+  </div>
+</section>
+
+<!-- CENA A PLATBA -->
+<section id="cena" class="bg-sand edge stub">
+  <div class="wrap">
+    <h2>Cena a platba</h2>
+    <div class="price">
+      <div class="box">
+        <p class="label">Cena za účastníka</p>
+        <p class="big">5 200 Kč</p>
+        <h3>V ceně je</h3>
+        <ul class="checks">
+          <li>Doprava tam i zpět</li>
+          <li>Ubytování ve stanech</li>
+          <li>Jídlo 5× denně</li>
+          <li>Program na celý týden</li>
+          <li>Pojištění</li>
+        </ul>
+      </div>
+      <div class="box paybox">
+        <h3>Platba převodem</h3>
+        <table>
+          <tr><td>Číslo účtu</td><td>3910431399/0800</td></tr>
+          <tr><td>Částka</td><td>5 200 Kč</td></tr>
+          <tr><td>Zpráva pro příjemce</td><td>jméno dítěte</td></tr>
+        </table>
+        <div class="qrrow">
+          <div id="qr" role="img" aria-label="QR kód pro platbu"></div>
+          <p>Nebo naskenujte QR kód v bankovní aplikaci. Do zprávy pro příjemce doplňte jméno dítěte.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PŘIHLÁŠKA -->
+<section id="prihlaska" class="bg-dark" style="padding-bottom:168px">
+  <div class="wrap">
+    <h2>Jak se přihlásit</h2>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Vyplňte přihlášku</h3>
+          <p>Zabere pár minut. Nezapomeňte uvést alergie, diety a léky.</p>
+          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScPLQHSHuCDT6ZD_RxMTMHrlMWjTemYKaQpujahE9hUZDRkVw/viewform" target="_blank" rel="noopener">Otevřít přihlášku</a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Zaplaťte</h3>
+          <p>Převodem nebo QR kódem, údaje najdete v části <a href="#cena">Cena a platba</a>.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Připravte formuláře</h3>
+          <p>Vytiskněte, vyplňte a při odjezdu dejte dítěti s sebou.</p>
+          <ul class="docs">
+            <li>Potvrzení o bezinfekčnosti<span class="soon">brzy ke stažení</span></li>
+            <li>Potvrzení o zdravotní způsobilosti (do 15 let)<span class="soon">brzy ke stažení</span></li>
+            <li>Sponzorská smlouva, 2 kopie (nepovinné)<span class="soon">brzy ke stažení</span></li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+    <p class="who"><b>Kdo může jet:</b> studenti Gymnázia Špitálská a jejich sourozenci ve věku 10–16 let.</p>
+  </div>
+</section>
+
+<!-- CO S SEBOU -->
+<section id="co-s-sebou" class="bg-mint sheet">
+  <div class="wrap">
+    <div class="narrow">
+      <h2>Co s sebou</h2>
+      <p class="lede">Odškrtávejte rovnou tady, prohlížeč si seznam zapamatuje.</p>
+    </div>
+    <div class="packgrid">
+      <div class="packcard">
+        <div class="progress" aria-live="polite"><div class="bar"><i id="bar"></i></div><span id="count"></span><button class="reset" id="reset" type="button">Začít znovu</button></div>
+        <div class="groups" id="pack">
+      <div class="group"><h3>Spaní</h3><ul>
+        <li><label><input type="checkbox"><span>Spací pytel</span></label></li>
+        <li><label><input type="checkbox"><span>Malý polštářek</span></label></li>
+        <li><label><input type="checkbox"><span>Teplé oblečení na spaní</span></label></li>
+      </ul></div>
+
+      <div class="group"><h3>Jídlo</h3><ul>
+        <li><label><input type="checkbox"><span>Ešus nebo miska</span></label></li>
+        <li><label><input type="checkbox"><span>Hrneček</span></label></li>
+        <li><label><input type="checkbox"><span>Příbor</span></label></li>
+        <li><label><input type="checkbox"><span>Utěrka na nádobí</span></label></li>
+        <li><label><input type="checkbox"><span>Láhev na pití</span></label></li>
+      </ul></div>
+
+      <div class="group"><h3>Oblečení</h3><ul>
+        <li><label><input type="checkbox"><span>Spodní prádlo na 7 dní</span></label></li>
+        <li><label><input type="checkbox"><span>Ponožky na 7 dní</span></label></li>
+        <li><label><input type="checkbox"><span>2× teplé ponožky</span></label></li>
+        <li><label><input type="checkbox"><span>Trička s krátkým rukávem</span></label></li>
+        <li><label><input type="checkbox"><span>Trička s dlouhým rukávem</span></label></li>
+        <li><label><input type="checkbox"><span>Kraťasy</span></label></li>
+        <li><label><input type="checkbox"><span>Tepláky nebo elasťáky</span></label></li>
+        <li><label><input type="checkbox"><span>Šusťáky</span></label></li>
+        <li><label><input type="checkbox"><span>Mikina</span></label></li>
+        <li><label><input type="checkbox"><span>Svetr</span></label></li>
+        <li><label><input type="checkbox"><span>Plavky</span></label></li>
+        <li><label><input type="checkbox"><span>Kšiltovka nebo klobouk</span></label></li>
+      </ul></div>
+
+      <div class="group"><h3>Do deště</h3><ul>
+        <li><label><input type="checkbox"><span>Pláštěnka</span></label></li>
+        <li><label><input type="checkbox"><span>Větrovka</span></label></li>
+      </ul></div>
+
+      <div class="group"><h3>Boty</h3><ul>
+        <li><label><input type="checkbox"><span>2× tenisky</span></label></li>
+        <li><label><input type="checkbox"><span>Sandále</span></label></li>
+      </ul></div>
+
+      <div class="group"><h3>Hygiena</h3><ul>
+        <li><label><input type="checkbox"><span>Kartáček a pasta na zuby</span></label></li>
+        <li><label><input type="checkbox"><span>Bio mýdlo nebo sprchový gel</span></label></li>
+        <li><label><input type="checkbox"><span>Bio šampon</span></label></li>
+        <li><label><input type="checkbox"><span>Ručník</span></label></li>
+        <li><label><input type="checkbox"><span>Hřeben</span></label></li>
+        <li><label><input type="checkbox"><span>Kapesníky</span></label></li>
+      </ul></div>
+
+      <div class="group"><h3>Ochrana a zdraví</h3><ul>
+        <li><label><input type="checkbox"><span>Krém na opalování</span></label></li>
+        <li><label><input type="checkbox"><span>Repelent</span></label></li>
+        <li><label><input type="checkbox"><span>Sluneční brýle</span></label></li>
+        <li><label><input type="checkbox"><span>Léky</span></label></li>
+      </ul></div>
+
+      <div class="group"><h3>Další věci</h3><ul>
+        <li><label><input type="checkbox"><span>Baterka nebo čelovka</span></label></li>
+                <li><label><input type="checkbox"><span>Powerbanka</span></label></li>
+        <li><label><input type="checkbox"><span>Malý batoh na výlet</span></label></li>
+        <li><label><input type="checkbox"><span>Taška na špinavé prádlo</span></label></li>
+      </ul></div>
+
+      <div class="group"><h3>Doklady</h3><ul>
+        <li><label><input type="checkbox"><span>Kartička pojištěnce</span></label></li>
+        <li><label><input type="checkbox"><span>Potvrzení o bezinfekčnosti</span></label></li>
+        <li><label><input type="checkbox"><span>Potvrzení o zdravotní způsobilosti <small>(do 15 let)</small></span></label></li>
+        <li><label><input type="checkbox"><span>ISIC nebo Žákovský průkaz ČR <small>(18–25 let)</small></span></label></li>
+        <li><label><input type="checkbox"><span>Sponzorská smlouva, 2 kopie <small>(nepovinné)</small></span></label></li>
+      </ul></div>
+    </div>
+      </div>
+      <aside class="notes">
+        <h3>Poznámky k balení</h3>
+        <ul>
+          <li><b>V noci bývá chladno</b>Jsme u vody, takže večery a noci umí být pořádně studené. Teplé oblečení se hodí i na spaní.</li>
+          <li><b>Kosmetika jen v bio verzi</b>Voda z umývání teče zpátky do přehrady.</li>
+          <li><b>Věci podepište</b>Ve stanech se snadno pomíchají.</li>
+          <li><b>Léky</b>Přibalte je s popisem dávkování, při odjezdu je převezme zdravotník.</li>
+          <li><b>Powerbanka</b>Nabíjení je na táboře omezené.</li>
+          <li><b>Nechte doma</b>drahé věci, šperky a větší obnos peněz.</li>
+        </ul>
+        <a class="btn pdf" href="dokumenty/co-s-sebou-harta-2027.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Stáhnout seznam (PDF)</a>
+        <p class="pdf-note">Na jednu stránku A4, k vytištění a odškrtávání tužkou.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ZÁVĚR -->
+<section class="bg-dark ending" id="kontakt">
+  <div class="wrap">
+    <h2>Těšíme se na vás!</h2>
+    <p class="lede">Máte ještě nějaký dotaz? Zavolejte, rádi poradíme.</p>
+    <div class="phones">
+      <p><span>M. Musálková</span><a href="tel:+420606905422">+420 606 905 422</a></p>
+      <p><span>Marek Daniel</span><a href="tel:+420721826879">+420 721 826 879</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="who-we">
+        <img src="img/logo.png" alt="">
+        <div><h4>Tábor Harta</h4>Letní tábor pro studenty Gymnázia Špitálská. Pořádají absolventi školy.</div>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li>M. Musálková<br><a href="tel:+420606905422">+420 606 905 422</a></li>
+          <li>Marek Daniel<br><a href="tel:+420721826879">+420 721 826 879</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tábor</h4>
+        <ul>
+          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScPLQHSHuCDT6ZD_RxMTMHrlMWjTemYKaQpujahE9hUZDRkVw/viewform" target="_blank" rel="noopener">Přihláška</a></li>
+          <li><a href="#co-s-sebou">Co s sebou</a></li>
+          <li><a href="https://maps.app.goo.gl/EBh7jAAWpXdfQuQv6" target="_blank" rel="noopener">Roudno, Slezská Harta</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2027 Tábor Harta</p>
+  </div>
+</footer>
+
+<script>
+// Co s sebou: zaškrtávání se ukládá v prohlížeči
+(function(){
+  const KEY='harta2027-pack';
+  const boxes=[...document.querySelectorAll('#pack input')];
+  let saved=[];
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  boxes.forEach((b,i)=>{b.checked=saved.includes(i)});
+  const bar=document.getElementById('bar'),count=document.getElementById('count');
+  function update(){
+    const done=boxes.filter(b=>b.checked).length;
+    count.textContent=done+' / '+boxes.length+' sbaleno';
+    bar.style.width=(done/boxes.length*100)+'%';
+    try{localStorage.setItem(KEY,JSON.stringify(boxes.map((b,i)=>b.checked?i:-1).filter(i=>i>=0)))}catch(e){}
+  }
+  boxes.forEach(b=>b.addEventListener('change',update));
+  document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);update()});
+  update();
+})();
+// Galerie: šipky
+document.querySelectorAll('.gallery-nav button').forEach(btn=>btn.addEventListener('click',()=>{
+  const g=document.getElementById('gallery');
+  g.scrollBy({left:btn.dataset.dir*g.clientWidth*0.7,behavior:'smooth'});
+}));
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// QR Platba (formát SPD), účet 3910431399/0800
+try{new QRCode(document.getElementById('qr'),{text:'SPD*1.0*ACC:CZ0308000000003910431399*AM:5200.00*CC:CZK*MSG:TABOR HARTA 2027',width:118,height:118,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
+</script>
+</body>
+</html>
