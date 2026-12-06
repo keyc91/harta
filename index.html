@@ -212,13 +212,11 @@ section{padding:128px 0}
 .steps>li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#a9d3b5;color:var(--green-deep);font-weight:700;font-size:1.1rem}
 .steps h3{margin:8px 0 6px}
 .steps p{margin-bottom:12px}
-.downloads{max-width:560px;margin:40px auto 0;background:rgba(255,255,255,.07);border-radius:16px;padding:22px 26px}
-.downloads h3{margin-bottom:6px}
+.downloads{grid-column:1/-1;margin-top:4px}
 .downloads ul{list-style:none;margin:0;padding:0}
-.downloads li{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-.downloads li:last-child{border-bottom:0;padding-bottom:4px}
-.downloads small{color:#9fb5a7}
-.downloads .soon{color:#9fb5a7;font-size:.88rem;font-style:normal;white-space:nowrap}
+.downloads li{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:16px;padding:7px 0}
+.downloads small{color:#9fb5a7;white-space:nowrap}
+.downloads .soon{color:#9fb5a7;font-size:.88rem;font-style:normal;flex:none;text-align:right}
 .btn.dl{display:inline-flex;align-items:center;gap:8px;flex:none;padding:9px 16px;font-size:.9rem}
 .btn.dl svg{width:17px;height:17px}
 .who{margin-top:28px;max-width:760px;background:rgba(255,255,255,.07);border-radius:12px;padding:16px 20px}
@@ -231,9 +229,8 @@ section{padding:128px 0}
 #prihlaska .who{max-width:560px;margin-left:auto;margin-right:auto;text-align:left}
 @media (max-width:560px){
   #prihlaska .steps>li{grid-template-columns:44px 1fr;gap:14px}
-  .downloads{padding:20px}
-  .downloads h3{text-align:center}
-  .downloads li{flex-direction:column;text-align:center;gap:10px}
+  .downloads .ext{display:none}
+  .downloads li{gap:12px}
 }
 
 /* Ending */
@@ -500,18 +497,17 @@ footer{background:var(--green-deep);color:#a9c1b1;font-size:.9rem;padding:44px 0
       <li>
         <div>
           <h3>Připravte formuláře</h3>
-          <p>Vytiskněte, vyplňte a při odjezdu dejte dítěti s sebou. Najdete je níže ke stažení.</p>
+          <p>Vytiskněte, vyplňte a při odjezdu dejte dítěti s sebou.</p>
+        </div>
+        <div class="downloads">
+          <ul>
+            <li><span>Prohlášení o bezinfekčnosti</span><a class="btn dl" href="dokumenty/Gym_Spit_bezinfekcnost_965dc41616.doc" download="Harta-2027-bezinfekcnost.doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Stáhnout<span class="ext">(.doc)</span></a></li>
+            <li><span>Posudek o zdravotní způsobilosti <small>(do 15 let)</small></span><a class="btn dl" href="dokumenty/Gym_Spit_posudek_lekare_6daa7f9c86.doc" download="Harta-2027-posudek-lekare.doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Stáhnout<span class="ext">(.doc)</span></a></li>
+            <li><span>Sponzorská smlouva, 2 kopie <small>(nepovinné)</small></span><em class="soon">brzy ke stažení</em></li>
+          </ul>
         </div>
       </li>
     </ol>
-    <div class="downloads">
-      <h3>Formuláře ke stažení</h3>
-      <ul>
-        <li><span>Prohlášení o bezinfekčnosti</span><a class="btn dl" href="dokumenty/Gym_Spit_bezinfekcnost_965dc41616.doc" download="Harta-2027-bezinfekcnost.doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Stáhnout (.doc)</a></li>
-        <li><span>Posudek o zdravotní způsobilosti <small>(do 15 let)</small></span><a class="btn dl" href="dokumenty/Gym_Spit_posudek_lekare_6daa7f9c86.doc" download="Harta-2027-posudek-lekare.doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Stáhnout (.doc)</a></li>
-        <li><span>Sponzorská smlouva, 2 kopie <small>(nepovinné)</small></span><em class="soon">brzy ke stažení</em></li>
-      </ul>
-    </div>
     <p class="who"><b>Kdo může jet:</b> studenti Gymnázia Špitálská a jejich sourozenci ve věku 10–16 let.</p>
   </div>
 </section>
